@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Malik Workspace</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 1. Ambient Animated Background -->
+    <div class="bg-ambient">
+      <div class="bg-blob blob1"></div>
+      <div class="bg-blob blob2"></div>
+      <div class="bg-blob blob3"></div>
+    </div>
+
+    <!-- 2. Glassmorphic Login Overlay -->
+    <div id="login-screen">
+      <div class="login-card">
+        <h1 class="login-logo">MALIK</h1>
+        <p class="login-subtitle">SECURE BUSINESS WORKSPACE</p>
+        <form id="login-form">
+          <div class="input-group">
+            <input type="password" id="password-input" class="input-control" placeholder="ACCESS KEYCODE" required autocomplete="current-password" />
+            <button type="button" id="eye-btn" class="eye-btn" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <button type="submit" class="login-btn">AUTHORISE</button>
+        </form>
+        <div id="login-error" class="login-error"></div>
+      </div>
+    </div>
+
+    <!-- 3. Core App Container -->
+    <div id="app-container">
+      <div class="layout-wrapper">
+        
+        <!-- Sidebar Navigation -->
+        <aside>
+          <div class="aside-header">
+            <div class="brand-icon">
+              <span style="font-weight: 800; color: #fff; font-size: 1.15rem; font-family: 'JetBrains Mono';">M</span>
+            </div>
+            <span class="brand-title">MALIK HUB</span>
+          </div>
+          <nav class="sidebar-menu">
+            <div class="sidebar-item active" data-tab="dashboard">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+              <span>Dashboard</span>
+            </div>
+            <div class="sidebar-item" data-tab="ideas">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <span>Business Ideas</span>
+            </div>
+            <div class="sidebar-item" data-tab="projects">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><line x1="12" y1="21" x2="12" y2="17"></line><line x1="8" y1="21" x2="16" y2="21"></line></svg>
+              <span>Projects</span>
+            </div>
+            <div class="sidebar-item" data-tab="goals">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+              <span>Goals</span>
+            </div>
+            <div class="sidebar-item" data-tab="tasks">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              <span>Tasks</span>
+            </div>
+            <div class="sidebar-item" data-tab="calendar">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span>Calendar</span>
+            </div>
+            <div class="sidebar-item" data-tab="notes">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              <span>Notes</span>
+            </div>
+            <div class="sidebar-item" data-tab="finance">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span>Finance</span>
+            </div>
+            <div class="sidebar-item" data-tab="meetings">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Meetings</span>
+            </div>
+            <div class="sidebar-item" data-tab="swot">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+              <span>SWOT Analysis</span>
+            </div>
+            <div class="sidebar-item" data-tab="bmc">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              <span>Business Model</span>
+            </div>
+            <div class="sidebar-item" data-tab="vision">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.24a10 10 0 0 0-2 0c-3 .5-5 3-5 5.76V11a2 2 0 0 1-2 2V15a2 2 0 0 1 2 2v2.5A2.5 2.5 0 0 0 7.5 22h9a2.5 2.5 0 0 0 2.5-2.5V17a2 2 0 0 1 2-2V13a2 2 0 0 1-2-2V8c0-2.76-2-5.26-5-5.76z"></path><path d="M8 10a4 4 0 0 1 8 0"></path></svg>
+              <span>Vision Board</span>
+            </div>
+            <div class="sidebar-item" data-tab="documents">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              <span>Documents</span>
+            </div>
+            <div class="sidebar-item" data-tab="bookmarks">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+              <span>Bookmarks</span>
+            </div>
+            <div class="sidebar-item" data-tab="settings">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Settings</span>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+            
+            <div class="sidebar-item" data-tab="logout">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>Lock Workspace</span>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- Top Header Panel -->
+        <header>
+          <div class="header-left">
+            <button id="toggle-sidebar-btn" class="toggle-sidebar-btn" aria-label="Collapse sidebar">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <div class="global-search-bar">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" placeholder="Search workspace..." readonly />
+              <span class="search-shortcut">⌘F</span>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="time-widget">
+              <div id="time-widget-time" class="time-widget-time">00:00:00</div>
+              <div id="time-widget-date" class="time-widget-date">Thu, Jul 16</div>
+            </div>
+            <div class="profile-widget">
+              <div class="avatar">M</div>
+              <span style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">Malik</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Workspace Contents viewport -->
+        <main>
+          
+          <!-- ----------------------------------------
+               1. DASHBOARD VIEW
+               ---------------------------------------- -->
+          <section id="dashboard-section" class="view-section active">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" id="dash-welcome-text">Good morning, Malik</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Here is the status of your business today.</p>
+              </div>
+            </div>
+            
+            <div class="dash-stats-row">
+              <div class="glass-card stat-card">
+                <div class="stat-icon" style="background: var(--color-success-bg); color: var(--color-success);">
+                  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <div class="stat-info">
+                  <span id="stat-balance" class="stat-value">$0</span>
+                  <span class="stat-label">Net Treasury Balance</span>
+                </div>
+              </div>
+              <div class="glass-card stat-card">
+                <div class="stat-icon" style="background: rgba(var(--accent-rgb), 0.1); color: var(--accent-color);">
+                  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                </div>
+                <div class="stat-info">
+                  <span id="stat-tasks" class="stat-value">0</span>
+                  <span class="stat-label">Pending Actions</span>
+                </div>
+              </div>
+              <div class="glass-card stat-card">
+                <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                </div>
+                <div class="stat-info">
+                  <span id="stat-projects" class="stat-value">0</span>
+                  <span class="stat-label">Active Ventures</span>
+                </div>
+              </div>
+              <div class="glass-card stat-card">
+                <div class="stat-icon" style="background: var(--color-warning-bg); color: var(--color-warning);">
+                  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                </div>
+                <div class="stat-info">
+                  <span id="stat-ideas" class="stat-value">0</span>
+                  <span class="stat-label">Key Business Ideas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-grid">
+              <!-- Column Left -->
+              <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="glass-card welcome-banner">
+                  <div class="welcome-title">Welcome to Malik Workspace</div>
+                  <div class="welcome-sub">The unified control room for your life and enterprise ventures. Tap ⌘F to instantly search any segment, or ⌘N to trigger creation modals.</div>
+                </div>
+                
+                <div class="glass-card dashboard-list-card">
+                  <div class="dash-list-header">
+                    <h3 style="font-size: 1.1rem; font-weight: 700;">Upcoming Action Items</h3>
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="switchTab('tasks')">Manage Tasks</button>
+                  </div>
+                  <div id="dash-tasks-list" class="dash-list-items">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+
+                <div class="glass-card dashboard-list-card">
+                  <div class="dash-list-header">
+                    <h3 style="font-size: 1.1rem; font-weight: 700;">Recent Notes & Artifacts</h3>
+                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="switchTab('notes')">View Notebook</button>
+                  </div>
+                  <div id="dash-notes-list" class="dash-list-items">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Column Right -->
+              <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="glass-card">
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 18px; border-bottom: 1px solid var(--border-glass); padding-bottom: 12px;">Quick Creator</h3>
+                  <div class="dash-quick-actions">
+                    <button class="quick-action-btn" onclick="switchTab('notes'); triggerQuickCreate();">
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                      <span style="font-size: 0.82rem; font-weight: 600;">Log Note</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="switchTab('finance'); document.getElementById('add-fin-btn').click();">
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                      <span style="font-size: 0.82rem; font-weight: 600;">Log Capital</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="switchTab('tasks');">
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="9 11 12 14 22 4"></polyline></svg>
+                      <span style="font-size: 0.82rem; font-weight: 600;">New Task</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="switchTab('ideas'); triggerQuickCreate();">
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                      <span style="font-size: 0.82rem; font-weight: 600;">Business Idea</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="glass-card">
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 12px;">Primary Goal Tracker</h3>
+                  <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 18px;" id="dash-goal-title">No primary goal set.</div>
+                  <div class="progress-bar-container" style="height: 8px; margin-bottom: 8px;">
+                    <div id="dash-goal-fill" class="progress-bar-fill" style="width: 0%"></div>
+                  </div>
+                  <div style="text-align: right; font-size: 0.82rem; font-weight: 700; color: var(--accent-color);" id="dash-goal-percentage">0%</div>
+                </div>
+
+                <div class="glass-card">
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 18px; border-bottom: 1px solid var(--border-glass); padding-bottom: 12px;">Today's Agenda</h3>
+                  <div id="dash-sched-list" class="dash-list-items">
+                    <!-- Scheduled items loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               2. BUSINESS IDEAS VIEW
+               ---------------------------------------- -->
+          <section id="ideas-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Business Ideas Ledger</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Draft, validate, pin, and prioritize venture opportunities.</p>
+              </div>
+              <button class="btn btn-primary" id="add-idea-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Create Idea
+              </button>
+            </div>
+
+            <div class="ideas-control-row">
+              <div class="search-input-wrapper">
+                <span class="search-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input type="text" id="idea-search-input" placeholder="Search ideas ledger..." />
+              </div>
+              <select id="idea-category-select" class="btn btn-secondary" style="background: var(--bg-glass); color: var(--text-primary); border-radius: var(--radius-md);">
+                <option value="all">All Sectors</option>
+                <option value="Tech">Tech</option>
+                <option value="D2C">D2C</option>
+                <option value="Media">Media</option>
+              </select>
+            </div>
+
+            <div class="ideas-grid" id="ideas-grid-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               3. PROJECTS VIEW (Overview + Milestones + Kanban Overlay)
+               ---------------------------------------- -->
+          <section id="projects-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Ventures & Projects</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Strategic projects mapped with dynamic milestones and Kanban workflows.</p>
+              </div>
+              <button class="btn btn-primary" id="add-project-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Project
+              </button>
+            </div>
+
+            <div class="ideas-grid" id="projects-grid-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               4. GOALS VIEW (Short + Long Term)
+               ---------------------------------------- -->
+          <section id="goals-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Strategic Milestones & Goals</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Track metrics for your short-term objectives and long-term north stars.</p>
+              </div>
+              <button class="btn btn-primary" onclick="document.getElementById('add-goal-modal-overlay').classList.add('active')">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Lock In Goal
+              </button>
+            </div>
+
+            <div class="dash-grid" style="grid-template-columns: 1fr 1fr;">
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; color: var(--accent-color);">Short-Term Milestones</h3>
+                <div id="short-term-goals"></div>
+              </div>
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; color: #8b5cf6;">Long-Term North Stars</h3>
+                <div id="long-term-goals"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               5. TASKS VIEW
+               ---------------------------------------- -->
+          <section id="tasks-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Task Commander</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Categorized action items synced with priorities and target dates.</p>
+              </div>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 24px; padding: 20px;">
+              <form id="add-task-form" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
+                <div style="flex: 2; min-width: 250px;">
+                  <label style="display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; color: var(--text-secondary);">Action Description</label>
+                  <input type="text" id="task-title-input" class="input-control" style="padding: 10px;" placeholder="Add action item..." required />
+                </div>
+                <div style="flex: 1; min-width: 120px;">
+                  <label style="display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; color: var(--text-secondary);">Priority</label>
+                  <select id="task-priority-input" class="input-control" style="padding: 10px;">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                <div style="flex: 1; min-width: 150px;">
+                  <label style="display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; color: var(--text-secondary);">Due Date</label>
+                  <input type="date" id="task-due-input" class="input-control" style="padding: 8px 10px;" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="padding: 11px 24px;">Queue Task</button>
+              </form>
+            </div>
+
+            <div class="ideas-control-row">
+              <div class="search-input-wrapper">
+                <span class="search-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input type="text" id="task-search-bar" placeholder="Filter current task queue..." />
+              </div>
+              <select id="task-status-filter" class="btn btn-secondary" style="background: var(--bg-glass); color: var(--text-primary);">
+                <option value="all">All States</option>
+                <option value="active" selected>Active Only</option>
+                <option value="completed">Completed Only</option>
+              </select>
+            </div>
+
+            <div id="tasks-list-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               6. CALENDAR VIEW
+               ---------------------------------------- -->
+          <section id="calendar-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Enterprise Agenda</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Dynamic scheduling and deadline tracking coordinates.</p>
+              </div>
+              <button class="btn btn-primary" onclick="openCalendarAddModal()">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add Event
+              </button>
+            </div>
+
+            <div class="glass-card calendar-wrapper">
+              <div class="calendar-header">
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary" id="calendar-prev-month">◀</button>
+                  <button class="btn btn-secondary" id="calendar-today">Today</button>
+                  <button class="btn btn-secondary" id="calendar-next-month">▶</button>
+                </div>
+                <h3 id="calendar-month-label" style="font-size: 1.3rem; font-weight: 700;">Month Year</h3>
+              </div>
+              
+              <div class="calendar-grid">
+                <!-- Day Labels -->
+                <div class="calendar-day-label">Sun</div>
+                <div class="calendar-day-label">Mon</div>
+                <div class="calendar-day-label">Tue</div>
+                <div class="calendar-day-label">Wed</div>
+                <div class="calendar-day-label">Thu</div>
+                <div class="calendar-day-label">Fri</div>
+                <div class="calendar-day-label">Sat</div>
+              </div>
+              
+              <div class="calendar-grid" id="calendar-cells-grid">
+                <!-- Days generated dynamically -->
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               7. NOTES VIEW (WYSIWYG 2-Pane Editor)
+               ---------------------------------------- -->
+          <section id="notes-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Knowledge Base & Notes</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Full WYSIWYG, folder-categorised workspace drafts with instant typing autosave.</p>
+              </div>
+              <button class="btn btn-primary" id="add-note-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Create Note
+              </button>
+            </div>
+
+            <div class="notes-container">
+              <div class="notes-sidebar">
+                <div class="notes-search-box">
+                  <div class="search-input-wrapper">
+                    <span class="search-icon">
+                      <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </span>
+                    <input type="text" id="note-search-bar" placeholder="Search entries..." style="padding: 8px 10px 8px 32px;" />
+                  </div>
+                </div>
+                <div id="notes-sidebar-items" class="notes-list">
+                  <!-- Loaded dynamically -->
+                </div>
+              </div>
+
+              <div class="notes-content-area">
+                <div class="notes-toolbar">
+                  <button class="toolbar-btn" data-command="bold" title="Bold"><b>B</b></button>
+                  <button class="toolbar-btn" data-command="italic" title="Italic"><i>I</i></button>
+                  <button class="toolbar-btn" data-command="underline" title="Underline"><u>U</u></button>
+                  <button class="toolbar-btn" data-command="insertUnorderedList" title="Bullet List">&#8226; List</button>
+                  <button class="toolbar-btn" data-command="formatBlock" data-value="h2" title="Header">H2</button>
+                  <button class="toolbar-btn" data-command="formatBlock" data-value="blockquote" title="Quote">Quote</button>
+                  <button class="toolbar-btn" data-command="formatBlock" data-value="pre" title="Code Block">Code</button>
+                  <div style="margin-left: auto;">
+                    <select id="note-folder-select" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; background: var(--bg-primary);">
+                      <option value="Personal">Personal</option>
+                      <option value="Business">Business</option>
+                      <option value="Marketing">Marketing</option>
+                      <option value="General">General</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="notes-editor-wrapper">
+                  <input type="text" id="note-title-input" class="notes-editor-title-input" placeholder="Draft title..." />
+                  <!-- ContentEditable Rich Text Body -->
+                  <div id="note-body-editor" class="notes-editor-textarea" contenteditable="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               8. FINANCE VIEW (Canvas analytics + CSV)
+               ---------------------------------------- -->
+          <section id="finance-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Treasury & Finance</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Log operating transactions and visualize quarterly cashflows.</p>
+              </div>
+              <div class="section-actions">
+                <button class="btn btn-secondary" id="btn-export-csv" onclick="exportFinanceToCSV()">Export CSV</button>
+                <button class="btn btn-primary" id="add-fin-btn" onclick="document.getElementById('add-fin-modal-overlay').classList.add('active')">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Log Transaction
+                </button>
+              </div>
+            </div>
+
+            <div class="finance-split">
+              <!-- Grid left: Capital logger and records -->
+              <div class="glass-card" style="padding: 20px;">
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; color: var(--accent-color);">Ledger Logs</h3>
+                <div class="data-table-container">
+                  <table class="finance-table">
+                    <thead>
+                      <tr>
+                        <th>Type</th>
+                        <th>Sector</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody id="finance-tbody">
+                      <!-- Loaded dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Grid right: Vector graphs charts -->
+              <div class="glass-card" style="padding: 20px;">
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; color: #8b5cf6;">Quarterly Analysis</h3>
+                <div class="chart-container">
+                  <canvas id="finance-chart-canvas"></canvas>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 24px; margin-top: 20px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 12px; height: 12px; border-radius: 3px; background: #10b981;"></div>
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Income</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 12px; height: 12px; border-radius: 3px; background: #ef4444;"></div>
+                    <span style="font-size: 0.82rem; color: var(--text-secondary);">Expense</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               9. MEETINGS SECTION
+               ---------------------------------------- -->
+          <section id="meetings-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Meetings & Briefs</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Record operation transcripts, attendee counts, and meeting notes.</p>
+              </div>
+              <button class="btn btn-primary" id="add-meet-btn" onclick="document.getElementById('add-meet-modal-overlay').classList.add('active')">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Log Minutes
+              </button>
+            </div>
+
+            <div class="ideas-control-row">
+              <div class="search-input-wrapper">
+                <span class="search-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input type="text" id="meetings-search-bar" placeholder="Search meeting minutes..." />
+              </div>
+            </div>
+
+            <div id="meetings-logs-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               10. SWOT ANALYSIS VIEW
+               ---------------------------------------- -->
+          <section id="swot-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">SWOT Matrix</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Core strategic SWOT parameters.</p>
+              </div>
+            </div>
+
+            <div class="swot-grid">
+              <!-- STRENGTHS -->
+              <div class="glass-card swot-card strengths">
+                <h3 style="font-weight: 700; color: var(--color-success);">S — Strengths</h3>
+                <ul class="swot-list" id="swot-list-strengths"></ul>
+                <div style="display: flex; gap: 8px; margin-top: auto; padding-top: 15px;">
+                  <input type="text" id="new-swot-strengths" class="input-control" style="padding: 8px;" placeholder="Add strength factor..." />
+                  <button class="btn btn-primary" style="padding: 8px 14px;" onclick="addSwotItem('strengths')">Add</button>
+                </div>
+              </div>
+
+              <!-- WEAKNESSES -->
+              <div class="glass-card swot-card weaknesses">
+                <h3 style="font-weight: 700; color: var(--color-error);">W — Weaknesses</h3>
+                <ul class="swot-list" id="swot-list-weaknesses"></ul>
+                <div style="display: flex; gap: 8px; margin-top: auto; padding-top: 15px;">
+                  <input type="text" id="new-swot-weaknesses" class="input-control" style="padding: 8px;" placeholder="Add weakness factor..." />
+                  <button class="btn btn-primary" style="padding: 8px 14px;" onclick="addSwotItem('weaknesses')">Add</button>
+                </div>
+              </div>
+
+              <!-- OPPORTUNITIES -->
+              <div class="glass-card swot-card opportunities">
+                <h3 style="font-weight: 700; color: var(--color-warning);">O — Opportunities</h3>
+                <ul class="swot-list" id="swot-list-opportunities"></ul>
+                <div style="display: flex; gap: 8px; margin-top: auto; padding-top: 15px;">
+                  <input type="text" id="new-swot-opportunities" class="input-control" style="padding: 8px;" placeholder="Add opportunity factor..." />
+                  <button class="btn btn-primary" style="padding: 8px 14px;" onclick="addSwotItem('opportunities')">Add</button>
+                </div>
+              </div>
+
+              <!-- THREATS -->
+              <div class="glass-card swot-card threats">
+                <h3 style="font-weight: 700; color: var(--color-info);">T — Threats</h3>
+                <ul class="swot-list" id="swot-list-threats"></ul>
+                <div style="display: flex; gap: 8px; margin-top: auto; padding-top: 15px;">
+                  <input type="text" id="new-swot-threats" class="input-control" style="padding: 8px;" placeholder="Add threat factor..." />
+                  <button class="btn btn-primary" style="padding: 8px 14px;" onclick="addSwotItem('threats')">Add</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               11. BUSINESS MODEL CANVAS (Auto Saving)
+               ---------------------------------------- -->
+          <section id="bmc-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Business Model Canvas</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Draft and map venture value flows across standard 9 strategic compartments.</p>
+              </div>
+              <button class="btn btn-secondary" onclick="initBusinessModelCanvas(); showToast('Canvas state synchronized', 'info');">Sync Fields</button>
+            </div>
+
+            <div class="canvas-container">
+              <!-- Key Partners -->
+              <div class="canvas-block canvas-kp">
+                <div class="canvas-block-header">Key Partners</div>
+                <textarea id="bmc-kp" placeholder="Write key partners..."></textarea>
+              </div>
+
+              <!-- Key Activities -->
+              <div class="canvas-block canvas-ka">
+                <div class="canvas-block-header">Key Activities</div>
+                <textarea id="bmc-ka" placeholder="Write core activities..."></textarea>
+              </div>
+
+              <!-- Value Propositions -->
+              <div class="canvas-block canvas-vp">
+                <div class="canvas-block-header">Value Propositions</div>
+                <textarea id="bmc-vp" placeholder="What key value is delivered..."></textarea>
+              </div>
+
+              <!-- Customer Relationships -->
+              <div class="canvas-block canvas-cr">
+                <div class="canvas-block-header">Customer Relationships</div>
+                <textarea id="bmc-cr" placeholder="Define relationships..."></textarea>
+              </div>
+
+              <!-- Customer Segments -->
+              <div class="canvas-block canvas-cs">
+                <div class="canvas-block-header">Customer Segments</div>
+                <textarea id="bmc-cs" placeholder="Target segments..."></textarea>
+              </div>
+
+              <!-- Key Resources -->
+              <div class="canvas-block canvas-kr">
+                <div class="canvas-block-header">Key Resources</div>
+                <textarea id="bmc-kr" placeholder="Key materials & skills..."></textarea>
+              </div>
+
+              <!-- Channels -->
+              <div class="canvas-block canvas-ch">
+                <div class="canvas-block-header">Channels</div>
+                <textarea id="bmc-ch" placeholder="Distribution channels..."></textarea>
+              </div>
+
+              <!-- Cost Structure -->
+              <div class="canvas-block canvas-cost">
+                <div class="canvas-block-header">Cost Structure</div>
+                <textarea id="bmc-cost" placeholder="Critical structural operating costs..."></textarea>
+              </div>
+
+              <!-- Revenue Streams -->
+              <div class="canvas-block canvas-rev">
+                <div class="canvas-block-header">Revenue Streams</div>
+                <textarea id="bmc-rev" placeholder="Model monetization flows..."></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               12. VISION BOARD VIEW
+               ---------------------------------------- -->
+          <section id="vision-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Inspiration & Vision Board</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Pin inspiring aesthetics, quotes, and visual cards to keep goals aligned.</p>
+              </div>
+              <button class="btn btn-primary" onclick="document.getElementById('add-vision-modal-overlay').classList.add('active')">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add Vision
+              </button>
+            </div>
+
+            <div class="vision-grid" id="vision-board-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               13. DOCUMENTS DIRECTORY
+               ---------------------------------------- -->
+          <section id="documents-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">File & Document Directory</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Store linkages to your PDF models, spreadsheets, and drive assets.</p>
+              </div>
+              <button class="btn btn-primary" id="add-doc-btn" onclick="document.getElementById('add-doc-modal-overlay').classList.add('active')">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Index File
+              </button>
+            </div>
+
+            <div class="ideas-control-row">
+              <div class="search-input-wrapper">
+                <span class="search-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input type="text" id="doc-search-bar" placeholder="Search saved directories..." />
+              </div>
+            </div>
+
+            <div class="doc-list" id="documents-list-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               14. BOOKMARKS
+               ---------------------------------------- -->
+          <section id="bookmarks-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Bookmark Vault</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Quick-access vault of your critical online platforms and dashboards.</p>
+              </div>
+              <button class="btn btn-primary" id="add-bm-btn" onclick="document.getElementById('add-bm-modal-overlay').classList.add('active')">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Save Bookmark
+              </button>
+            </div>
+
+            <div class="ideas-control-row">
+              <div class="search-input-wrapper">
+                <span class="search-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+                <input type="text" id="bm-search-bar" placeholder="Search bookmark vault..." />
+              </div>
+            </div>
+
+            <div class="bookmark-list" id="bookmarks-list-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </section>
+
+          <!-- ----------------------------------------
+               15. SETTINGS MODULE
+               ---------------------------------------- -->
+          <section id="settings-section" class="view-section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Workspace Configuration</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Tailor visual color schemes, scale font grids, adjust locks, or generate JSON backups.</p>
+              </div>
+            </div>
+
+            <div class="dash-grid" style="grid-template-columns: 1fr 1fr;">
+              <!-- Left Grid Settings Block -->
+              <div class="glass-card" style="display: flex; flex-direction: column; gap: 24px;">
+                <div>
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Visual Identity & Accent Color</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Select the dominant visual accent tone of Malik Workspace.</p>
+                  <div class="theme-picker-grid">
+                    <div class="color-option" data-color="blue" style="background: #3b82f6;"></div>
+                    <div class="color-option" data-color="purple" style="background: #8b5cf6;"></div>
+                    <div class="color-option" data-color="emerald" style="background: #10b981;"></div>
+                    <div class="color-option" data-color="amber" style="background: #f59e0b;"></div>
+                    <div class="color-option" data-color="rose" style="background: #f43f5e;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Workspace Font Sizing</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">Scale layout margins and typography density.</p>
+                  <select id="setting-font-size" class="btn btn-secondary" style="background: var(--bg-primary); width: 100%; color: var(--text-primary);">
+                    <option value="sm">Small (High Density)</option>
+                    <option value="md" selected>Medium (Standard)</option>
+                    <option value="lg">Large (Spacious)</option>
+                  </select>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-glass); padding-top: 20px;">
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--color-error);">Danger Zone</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">This instantly triggers a full workspace reset, wiping LocalStorage.</p>
+                  <button class="btn btn-danger" onclick="clearWorkspaceAllData()">Clear All Data</button>
+                </div>
+              </div>
+
+              <!-- Right Grid Settings Block -->
+              <div class="glass-card" style="display: flex; flex-direction: column; gap: 24px;">
+                <div>
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Security & Password Keys</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">Modify the login authorization key from "MALIK".</p>
+                  <form id="change-pass-form">
+                    <input type="password" id="pass-current" class="input-control" placeholder="CURRENT PASSWORD" required style="margin-bottom: 10px; padding: 10px;" />
+                    <input type="password" id="pass-new" class="input-control" placeholder="NEW ACCESSIBLE KEYCODE" required style="margin-bottom: 14px; padding: 10px;" />
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Set New Security Key</button>
+                  </form>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-glass); padding-top: 20px;">
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">Data Pipeline & Backups</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">Download and recover the full workspace locally using state JSON files.</p>
+                  <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary" id="btn-export-backup" style="flex: 1;">Download Backup</button>
+                    <label class="btn btn-secondary" style="flex: 1; text-align: center; justify-content: center; cursor: pointer;">
+                      Upload Backup
+                      <input type="file" id="setting-restore-input" style="display: none;" accept=".json" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <!-- ----------------------------------------
+         FLOATING COMPONENT PANEL MODALS
+         ---------------------------------------- -->
+
+    <!-- Global Search Modal -->
+    <div id="search-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal" id="global-search-modal">
+        <div style="display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-glass); padding-bottom: 12px;">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="search-modal-input" class="notes-editor-title-input" style="font-size: 1.3rem; margin-bottom: 0;" placeholder="Search everything..." />
+          <button class="btn btn-secondary" onclick="closeActiveModals()" style="padding: 6px 12px; font-size: 0.8rem;">ESC</button>
+        </div>
+        <div id="search-results" class="global-search-results">
+          <!-- Populated instantly via indexing search loops -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Business Idea Modal -->
+    <div id="add-idea-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal" style="width: 550px;">
+        <h3 id="idea-modal-title" style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">New Business Idea</h3>
+        <form id="add-idea-form">
+          <input type="hidden" id="idea-id-input" />
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Idea Title</label>
+            <input type="text" id="idea-title-input" class="input-control" required />
+          </div>
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Market Sector</label>
+              <input type="text" id="idea-category-input" class="input-control" required placeholder="e.g. SaaS, Fintech" />
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Priority</label>
+              <select id="idea-priority-input" class="input-control">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Tags (Comma separated)</label>
+            <input type="text" id="idea-tags-input" class="input-control" placeholder="e.g. Mobile, Crypto" />
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Value Proposition Outline</label>
+            <textarea id="idea-desc-input" class="input-control" style="height: 120px; resize: none;" required></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Idea</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="add-project-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 id="proj-modal-title" style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Create New Venture</h3>
+        <form id="add-project-form">
+          <input type="hidden" id="proj-id-input" />
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Project Name</label>
+            <input type="text" id="proj-title-input" class="input-control" required />
+          </div>
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Launch Deadline</label>
+              <input type="date" id="proj-deadline-input" class="input-control" required />
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Urgency Priority</label>
+              <select id="proj-priority-input" class="input-control">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Venture Description</label>
+            <textarea id="proj-desc-input" class="input-control" style="height: 100px; resize: none;" required></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Initialise Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Project Details & Kanban Board overlay -->
+    <div id="project-details-overlay" class="project-details-overlay">
+      <div class="project-details-content">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; border-bottom: 1px solid var(--border-glass); padding-bottom: 16px;">
+          <div>
+            <h2 id="pd-title" style="font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em;">Project Title</h2>
+            <p id="pd-desc" style="color: var(--text-secondary); margin-top: 6px; font-size: 0.92rem; line-height: 1.5;">Description of the venture.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="closeProjectDetails()">Back to Ventures</button>
+        </div>
+
+        <div class="dash-grid" style="grid-template-columns: 1fr 2fr;">
+          <!-- Left: Milestones checklist manager -->
+          <div class="glass-card" style="height: 100%; display: flex; flex-direction: column;">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; border-bottom: 1px solid var(--border-glass); padding-bottom: 8px;">Ventures Milestones</h3>
+            <div id="pd-milestones-container" style="flex: 1; overflow-y: auto;">
+              <!-- Milestones rendering -->
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 15px; border-top: 1px solid var(--border-glass); padding-top: 14px;">
+              <input type="text" id="new-milestone-input" class="input-control" placeholder="Add milestone..." style="padding: 8px;" />
+              <button class="btn btn-primary" onclick="addMilestone()">Add</button>
+            </div>
+          </div>
+
+          <!-- Right: Project parameters details metadata -->
+          <div class="glass-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; border-bottom: 1px solid var(--border-glass); padding-bottom: 8px;">Ventures Metadata</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-muted); display: block; text-transform: uppercase;">Launch Goal Date</span>
+                <span id="pd-deadline" style="font-weight: 600; font-size: 1rem; color: var(--text-primary);">TBD</span>
+              </div>
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-muted); display: block; text-transform: uppercase;">Priority Weight</span>
+                <span id="pd-priority" class="badge" style="margin-top: 4px;">Urgent</span>
+              </div>
+              <div>
+                <span style="font-size: 0.8rem; color: var(--text-muted); display: block; text-transform: uppercase;">Operating Status</span>
+                <span id="pd-status" class="badge" style="background: var(--bg-glass-selected); color: var(--accent-color); margin-top: 4px;">active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanban Board Row -->
+        <div style="margin-top: 40px; border-top: 1px solid var(--border-glass); padding-top: 30px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h3 style="font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em;">Kanban Scrum Board</h3>
+            <div style="display: flex; gap: 10px;">
+              <input type="text" id="new-kanban-input" class="input-control" style="width: 240px; padding: 8px;" placeholder="New task name..." />
+              <select id="new-kanban-priority" class="btn btn-secondary">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <button class="btn btn-primary" onclick="addKanbanCard()">Create Kanban Task</button>
+            </div>
+          </div>
+
+          <div class="kanban-board">
+            <!-- TO DO -->
+            <div class="kanban-column" ondragover="allowKanbanDrop(event)" ondrop="onKanbanDrop(event, 'todo')">
+              <div class="kanban-column-header">
+                <span>To Do</span>
+              </div>
+              <div id="kanban-list-todo" class="kanban-card-list"></div>
+            </div>
+            
+            <!-- DOING -->
+            <div class="kanban-column" ondragover="allowKanbanDrop(event)" ondrop="onKanbanDrop(event, 'doing')">
+              <div class="kanban-column-header">
+                <span>In Progress</span>
+              </div>
+              <div id="kanban-list-doing" class="kanban-card-list"></div>
+            </div>
+
+            <!-- REVIEW -->
+            <div class="kanban-column" ondragover="allowKanbanDrop(event)" ondrop="onKanbanDrop(event, 'review')">
+              <div class="kanban-column-header">
+                <span>In Review</span>
+              </div>
+              <div id="kanban-list-review" class="kanban-card-list"></div>
+            </div>
+
+            <!-- DONE -->
+            <div class="kanban-column" ondragover="allowKanbanDrop(event)" ondrop="onKanbanDrop(event, 'done')">
+              <div class="kanban-column-header">
+                <span>Done</span>
+              </div>
+              <div id="kanban-list-done" class="kanban-card-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div id="add-goal-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Set Strategic Goal</h3>
+        <form id="add-goal-form">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Goal Statement</label>
+            <input type="text" id="goal-title-input" class="input-control" required placeholder="e.g. Acquire 10 consulting clients" />
+          </div>
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Sector Category</label>
+              <input type="text" id="goal-category-input" class="input-control" required placeholder="e.g. Finance, Marketing" />
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Target Deadline</label>
+              <input type="date" id="goal-deadline-input" class="input-control" required />
+            </div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Objective Term</label>
+            <select id="goal-term-input" class="input-control">
+              <option value="short">Short Term (Milestone)</option>
+              <option value="long">Long Term (North Star)</option>
+            </select>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Lock Goal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Calendar Event Modal -->
+    <div id="add-event-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Schedule Calendar Event</h3>
+        <form id="add-event-form">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Event Title</label>
+            <input type="text" id="event-title-input" class="input-control" required />
+          </div>
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Event Date</label>
+              <input type="date" id="event-date-input" class="input-control" required />
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Event Time</label>
+              <input type="time" id="event-time-input" class="input-control" />
+            </div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Category Type</label>
+            <select id="event-type-input" class="input-control">
+              <option value="meeting" selected>Meeting/Briefing</option>
+              <option value="reminder">Action Reminder</option>
+            </select>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Schedule Event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="add-fin-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Log Ledger Entry</h3>
+        <form id="add-transaction-form">
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Transaction Type</label>
+              <select id="fin-type-input" class="input-control">
+                <option value="income">Capital Inflow (Income)</option>
+                <option value="expense">Capital Outflow (Expense)</option>
+              </select>
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Sector Category</label>
+              <input type="text" id="fin-category-input" class="input-control" required placeholder="e.g. Hosting, Consulting" />
+            </div>
+          </div>
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Value (Amount USD)</label>
+              <input type="number" id="fin-amount-input" class="input-control" required step="1" />
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Log Date</label>
+              <input type="date" id="fin-date-input" class="input-control" required />
+            </div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Memo Description</label>
+            <input type="text" id="fin-desc-input" class="input-control" style="padding: 10px;" placeholder="Transaction description details..." required />
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Log Financial</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Meeting Modal -->
+    <div id="add-meet-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal" style="width: 550px;">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Log Meeting Minutes</h3>
+        <form id="add-meeting-form">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Session Topic</label>
+            <input type="text" id="meet-title-input" class="input-control" required placeholder="Weekly sync, Client pitch" />
+          </div>
+          <div style="display: flex; gap: 14px; margin-bottom: 14px;">
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Session Date</label>
+              <input type="date" id="meet-date-input" class="input-control" required />
+            </div>
+            <div style="flex: 1;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Attendees</label>
+              <input type="text" id="meet-attendees-input" class="input-control" required placeholder="Comma separated names" />
+            </div>
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Meeting Agenda</label>
+            <input type="text" id="meet-agenda-input" class="input-control" style="padding: 10px;" required />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Action Items (Comma separated)</label>
+            <input type="text" id="meet-action-items-input" class="input-control" placeholder="Prep documents, Send proposal" />
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Full Meeting Notes</label>
+            <textarea id="meet-notes-input" class="input-control" style="height: 100px; resize: none;" placeholder="Log detailed notes and minutes here..." required></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Catalog Minutes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Vision Card Modal -->
+    <div id="add-vision-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Catalog Inspiration Card</h3>
+        <form id="add-vision-form">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Card Type</label>
+            <select id="vision-type-input" class="input-control">
+              <option value="image" selected>Aesthetic Image Card</option>
+              <option value="quote">Motivational Quote Card</option>
+            </select>
+          </div>
+          <div style="margin-bottom: 14px;" id="vision-url-group">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Aesthetic Image URL</label>
+            <input type="url" id="vision-url-input" class="input-control" placeholder="https://images.unsplash.com/..." />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label id="vision-text-label" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Caption / Description</label>
+            <input type="text" id="vision-text-input" class="input-control" required />
+          </div>
+          <div style="margin-bottom: 20px; display: none;" id="vision-author-group">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Author / Creator</label>
+            <input type="text" id="vision-author-input" class="input-control" placeholder="Steve Jobs, Marcus Aurelius" />
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Pin Vision</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Document Modal -->
+    <div id="add-doc-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Index Document URL</h3>
+        <form id="add-doc-form">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">File Name</label>
+            <input type="text" id="doc-name-input" class="input-control" required placeholder="e.g. Q3 Strategic Budget Spreadsheet" />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Document Link</label>
+            <input type="url" id="doc-link-input" class="input-control" required placeholder="https://drive.google.com/..." />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Document Category</label>
+            <input type="text" id="doc-category-input" class="input-control" required placeholder="e.g. Legal, Pitch Deck" />
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Description Memo</label>
+            <textarea id="doc-desc-input" class="input-control" style="height: 80px; resize: none;" required placeholder="Brief description of the document data..."></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Index Link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Bookmark Modal -->
+    <div id="add-bm-modal-overlay" class="modal-overlay">
+      <div class="glass-card modal">
+        <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 18px;">Bookmark Website URL</h3>
+        <form id="add-bm-form">
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Website Title</label>
+            <input type="text" id="bm-title-input" class="input-control" required placeholder="e.g. Stripe Dashboard" />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Website URL</label>
+            <input type="url" id="bm-url-input" class="input-control" required placeholder="https://stripe.com" />
+          </div>
+          <div style="margin-bottom: 14px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Bookmark Category</label>
+            <input type="text" id="bm-category-input" class="input-control" required placeholder="e.g. Admin, Marketing" />
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Description Memo</label>
+            <textarea id="bm-desc-input" class="input-control" style="height: 80px; resize: none;" required placeholder="Brief description of the website..."></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" onclick="closeActiveModals()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Bookmark</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Overlay Container -->
+    <div id="toast-container"></div>
+
+    <script src="./script.js" type="module"></script>
+  </body>
+</html>
